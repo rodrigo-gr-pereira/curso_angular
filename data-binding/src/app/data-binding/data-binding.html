@@ -1,5 +1,4 @@
 <section class="property-binding">
-
   <!--  <article>
 
     <h3>Interpolation / Interpolaçao</h3>
@@ -16,6 +15,8 @@
     <img src="{{ urlImagem}}">
     <img [src]="urlImagem">
   </article> -->
+
+  <!--
   <article>
     <h3>
       Class e Style Binding / Ligação de Classe e Estilo
@@ -53,4 +54,57 @@
     </div>
   </article>
 
+
+  <article>
+    <h3>
+      Event Binding / Ligação de Evento
+    </h3>
+
+    <div>
+      <button (click)="botaoClicado()" class="btn btn-primary">Me Clique</button>
+
+      <br><br>
+
+      <input type="text" (keyup)="onKeyUp($event)" (keyup.enter)="salvarValor(campoImput.value)"
+        (blur)="salvarValor(campoImput.value)" #campoImput />
+      <br><br>
+      <p>Valor atual: {{ valorAtual }}</p>
+      <p>Valor salvo: {{ valorSalvo }}</p>
+      <br><br>
+
+      <span (mouseover)="onMouseOverOut()" (mouseout)="onMouseOverOut()"
+      [class.highlight]="isMouseOver">
+
+        passe o mouse aqui para ver o efeito de highlight
+      </span>
+    </div>
+
+  </article>
 </section>
+-->
+
+  <section class="two-way-binding">
+    <h3>
+      Two-Way Binding / Ligação Bidirecional
+    </h3>
+
+    <div>
+      <input type="text" [value]="nome" (input)="nome = $event.target.value" />
+
+      <input type="text" [ngModel]="nome" (ngModelChange)="nome = $event" />
+
+      <input type="text" [(ngModel)]="nome" />
+
+      <p>Valor atual: {{ nome }}</p>
+    </div>
+
+    <div>
+      <input type="text" [(ngModel)]="pessoa.nome" />
+      <input type="number" [(ngModel)]="pessoa.idade" />
+
+      <p>Nome: {{ pessoa.nome }}</p>
+      <p>Idade: {{ pessoa.idade }}</p>
+
+      <p>Meu nome é {{ pessoa.nome }} e tenho {{ pessoa.idade }} anos.</p>
+    </div>
+  </section>
