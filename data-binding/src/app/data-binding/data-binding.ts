@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MeuForm } from '../meu-form/meu-form';
 
 @Component({
   selector: 'app-data-binding',
-  imports: [FormsModule],
+  imports: [FormsModule, MeuForm],
   templateUrl: './data-binding.html',
   //styleUrl: './data-binding.css',
   styles: [
